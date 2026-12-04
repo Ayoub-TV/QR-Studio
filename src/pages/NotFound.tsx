@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icons';
 import { Logo } from '../components/Logo';
+import { Seo } from '../components/Seo';
 
 export default function NotFound() {
   return (
-    <div className="grid min-h-screen place-items-center bg-canvas px-5">
+    <>
+      <Seo title="Page introuvable — QR Studio" noindex />
+      <div className="grid min-h-screen place-items-center bg-canvas px-5">
       <div className="w-full max-w-md text-center">
         <div className="flex justify-center">
           <Logo size={30} />
@@ -26,5 +29,6 @@ export default function NotFound() {
         </div>
       </div>
     </div>
+    </>
   );
 }

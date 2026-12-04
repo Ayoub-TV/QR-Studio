@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { Icon, TypeIcon, type IconName } from '../components/Icons';
 import { Logo } from '../components/Logo';
+import { Seo } from '../components/Seo';
 import { QrImage } from '../components/QrImage';
 
 const FEATURES: { icon: IconName; title: string; text: string }[] = [
@@ -80,8 +81,14 @@ export default function Landing() {
   const appLink = user ? '/app' : '/signup';
 
   return (
-    <div className="bg-white">
-      <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md">
+    <>
+      <Seo
+        title="QR Studio — QR codes dynamiques et suivi des scans"
+        description="QR Studio crée des QR codes dynamiques, modifiables après impression, avec un suivi précis des scans en temps réel."
+        canonical="https://qr-studio-dne.pages.dev/"
+      />
+      <div className="bg-white">
+        <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <Link to="/" aria-label="QR Studio, accueil">
             <Logo />
@@ -400,5 +407,6 @@ export default function Landing() {
         </div>
       </footer>
     </div>
+    </>
   );
 }

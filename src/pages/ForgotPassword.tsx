@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { sendPasswordResetEmail } from 'firebase/auth';
 import { AuthShell } from '../components/AuthShell';
+import { Seo } from '../components/Seo';
 import { Alert, Spinner } from '../components/ui';
 import { getFirebase } from '../lib/firebase';
 import { authErrorMessage } from '../lib/authErrors';
@@ -28,8 +29,15 @@ export default function ForgotPassword() {
   };
 
   return (
-    <AuthShell
-      title="Mot de passe oublié"
+    <>
+      <Seo
+        title="Mot de passe oublié — QR Studio"
+        description="Réinitialisez le mot de passe de votre compte QR Studio."
+        canonical="https://qr-studio-dne.pages.dev/forgot-password"
+        noindex
+      />
+      <AuthShell
+        title="Mot de passe oublié"
       subtitle="Nous vous envoyons un lien sécurisé pour choisir un nouveau mot de passe."
       footer={
         <Link
@@ -75,5 +83,6 @@ export default function ForgotPassword() {
         </form>
       )}
     </AuthShell>
+    </>
   );
 }

@@ -4,6 +4,7 @@ import { signOut } from 'firebase/auth';
 import { useAuth } from '../auth/AuthProvider';
 import { getFirebase } from '../lib/firebase';
 import { Icon, type IconName } from './Icons';
+import { Seo } from './Seo';
 import { Logo, LogoMark } from './Logo';
 
 interface NavItem {
@@ -131,7 +132,9 @@ export default function AppLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <>
+      <Seo title="Mon espace — QR Studio" noindex />
+      <div className="min-h-screen bg-canvas">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] lg:block">{sidebar}</aside>
 
       {mobileOpen && (
@@ -163,5 +166,6 @@ export default function AppLayout() {
         </main>
       </div>
     </div>
+    </>
   );
 }

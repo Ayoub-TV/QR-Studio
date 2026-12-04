@@ -25,9 +25,19 @@ export interface PagesContext {
   waitUntil: (promise: Promise<unknown>) => void;
 }
 
-export const onRequest = async (context: PagesContext): Promise<Response> =>
-  handleScan(context.request, {
+export const onRequest = async (context: PagesContext): Promise<Response> => {
+  const response = await handleScan(context.request, {
     env: context.env,
     cf: context.request.cf ?? null,
     ip: context.request.headers.get('cf-connecting-ip'),
   });
+  // Les redirections /r/:slug sont techniques : on demande aux moteurs de
+  // recherche de ne pas les indexer, sans toucher au statut ni à la Location.
+  const headers = new Headers(response.headers);
+  headers.set('X-Robots-Tag', 'noindex');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+};

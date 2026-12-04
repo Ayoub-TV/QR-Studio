@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { AuthShell } from '../components/AuthShell';
+import { Seo } from '../components/Seo';
 import { Alert, Spinner } from '../components/ui';
 import { useAuth } from '../auth/AuthProvider';
 import { getFirebase } from '../lib/firebase';
@@ -36,8 +37,15 @@ export default function Login() {
   };
 
   return (
-    <AuthShell
-      title="Connexion"
+    <>
+      <Seo
+        title="Connexion — QR Studio"
+        description="Connectez-vous à QR Studio pour gérer vos QR codes dynamiques et consulter leurs statistiques."
+        canonical="https://qr-studio-dne.pages.dev/login"
+        noindex
+      />
+      <AuthShell
+        title="Connexion"
       subtitle="Accédez à vos QR codes et à leurs statistiques."
       footer={
         <>
@@ -97,5 +105,6 @@ export default function Login() {
         </button>
       </form>
     </AuthShell>
+    </>
   );
 }

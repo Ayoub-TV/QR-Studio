@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { AuthShell } from '../components/AuthShell';
+import { Seo } from '../components/Seo';
 import { Alert, Spinner } from '../components/ui';
 import { useAuth } from '../auth/AuthProvider';
 import { getFirebase } from '../lib/firebase';
@@ -50,8 +51,15 @@ export default function Signup() {
   };
 
   return (
-    <AuthShell
-      title="Créer un compte"
+    <>
+      <Seo
+        title="Créer un compte — QR Studio"
+        description="Créez votre compte QR Studio pour générer des QR codes dynamiques et suivre leurs scans."
+        canonical="https://qr-studio-dne.pages.dev/signup"
+        noindex
+      />
+      <AuthShell
+        title="Créer un compte"
       subtitle="Vos QR codes, vos statistiques, votre espace."
       footer={
         <>
@@ -139,5 +147,6 @@ export default function Signup() {
         </p>
       </form>
     </AuthShell>
+    </>
   );
 }
